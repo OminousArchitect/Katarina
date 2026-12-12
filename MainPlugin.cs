@@ -51,6 +51,7 @@ namespace Katarina
         internal static ConfigEntry<bool> altlotusfx;
         internal static ConfigEntry<bool> shunpodamagefx;
         internal static ConfigEntry<bool> collapseEveryone;
+        //internal static ConfigEntry<bool> cheatingShunpo;
 
         internal static ConfigEntry<float> throwvelocity;
         internal static ConfigEntry<float> daggerpickupzone;
@@ -107,6 +108,7 @@ namespace Katarina
             radialhealpercent = base.Config.Bind<float>(new ConfigDefinition("Daggers", "Omnivamp"), 0.3f, new ConfigDescription("Percent of damage dealt on a per enemy basis. 0.3 is 3% of damage done to one enemy, times the number of enemies hit.", null, Array.Empty<object>()));
             daggerspherebox = base.Config.Bind<float>(new ConfigDefinition("Daggers", "Hitbox"), 1.1f, new ConfigDescription("Feel free to mess with this, it's measured as a radius. Serrated Shiv is 0.3", null, Array.Empty<object>()));
             throwvelocity = base.Config.Bind<float>(new ConfigDefinition("Daggers", "Velocity"), 200, new ConfigDescription("Default is 185, changed to 200 for v2.2, Serrated Shiv is 160", null, Array.Empty<object>()));
+            //cheatingShunpo = base.Config.Bind<bool>(new ConfigDefinition("Shunpo", "OP Shunpo"), true, new ConfigDescription("Makes Scheman Shunpo targeting distance REALLY high, just for fun", null, Array.Empty<object>()));
             
             /*
             mainRootSpeed = base.Config.Bind<float>(new ConfigDefinition("Stats", "MainRootSpeed"), 0, new ConfigDescription("", null, Array.Empty<object>()));

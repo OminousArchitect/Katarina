@@ -77,7 +77,7 @@ namespace Katarina
         }
         protected virtual void RngPrefab()
         {
-            var rng = RoR2Application.rng.RangeInt(1, 7);
+            var rng = 4; //RoR2Application.rng.RangeInt(1, 7);
             base.GetComponent<BladeController>().SetBlade((BladeController.BladeIndex)rng);
             switch (rng)
             {
@@ -90,7 +90,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger2ProjectileThrow;
                     }
-                    //Debug.Log("Setting Blade 1");
+                    Debug.Log("Setting Blade 1");
                     break;
                 
                 case 2:
@@ -102,7 +102,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger6ProjectileThrow;
                     }                    
-                    //Debug.Log("Setting Blade 2");
+                    Debug.Log("Setting Blade 2");
                     break;
                 
                 case 3:
@@ -114,7 +114,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger4ProjectileThrow;
                     }                    
-                    //Debug.Log("Setting Blade 3");
+                    Debug.Log("Setting Blade 3");
                     break;
                 
                 case 4:
@@ -126,7 +126,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger3ProjectileThrow;
                     }                    
-                    //Debug.Log("Setting Blade 4");
+                    Debug.Log("Setting Blade 4");
                     break;
                 
                 case 5:
@@ -138,7 +138,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger5ProjectileThrow;
                     }                    
-                    //Debug.Log("Setting Blade 5");
+                    Debug.Log("Setting Blade 5");
                     break;
                 
                 case 6:
@@ -150,7 +150,7 @@ namespace Katarina
                     {
                         projectilePrefab = Prefabs.dagger1ProjectileThrow;
                     }                    
-                    //Debug.Log("Setting Blade 6");
+                    Debug.Log("Setting Blade 6");
                     break;
             }
         }

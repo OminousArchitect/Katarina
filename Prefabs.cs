@@ -93,6 +93,7 @@ namespace Katarina
             baseProjectile.GetComponent<ProjectileDamage>().damageType = DamageType.Generic;
             baseProjectile.GetComponent<ProjectileSingleTargetImpact>().hitSoundString = null;
             baseProjectile.GetComponent<ProjectileSingleTargetImpact>().enemyHitSoundString = null;
+            baseProjectile.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             
             aimIndicator = PrefabAPI.InstantiateClone(Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Huntress/HuntressTrackingIndicator.prefab").WaitForCompletion(), "KatAimIndicator", false);
             foreach (SpriteRenderer s in aimIndicator.GetComponentsInChildren<SpriteRenderer>())
@@ -137,11 +138,12 @@ namespace Katarina
             //Here I create the first dagger projectile then clone it and change the ghostprefab.
             //I added a ProjectileImpactExplosion so it automatically destroys the projectile for me after it his the ground. The destroy time is the static float daggerMaxPickupTime created above.
             //Most stuff is pretty self explanatory, but I'm commenting anyway in case you miss it or something.
-
+            
             //register pickup daggers
             dagger1ProjectilePickup = PrefabAPI.InstantiateClone(baseProjectile, "KatarinaBlade1ProjectilePickup", true);
             //UnityEngine.Object.Destroy(dagger1ProjectilePickup.GetComponent<ProjectileSingleTargetImpact>());
             //dagger1ProjectilePickup.GetComponent<ProjectileSingleTargetImpact>().hitSoundString = "Play_DaggerLand";
+            dagger1ProjectilePickup.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger1ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger1ProjectileGhost;
             dagger1ProjectilePickup.GetComponent<ProjectileStickOnImpact>().ignoreCharacters = true;
             dagger1ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
@@ -153,18 +155,27 @@ namespace Katarina
             impact.destroyOnWorld = false;
             impact.timerAfterImpact = true;
             impact.lifetimeAfterImpact = daggerMaxPickupTime;
+            var sphere2 = dagger1ProjectilePickup.AddComponent<SphereCollider>();
+            sphere2.isTrigger = true;
+            sphere2.radius = 1.34f;
+            // ----------
             dagger1ProjectilePickup.AddComponent<BladePickupBehaviour>();
             ContentAddition.AddProjectile(dagger1ProjectilePickup);
 
             dagger2ProjectilePickup = PrefabAPI.InstantiateClone(dagger1ProjectilePickup, "KatarinaBlade2ProjectilePickup", true);
             dagger2ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger2ProjectileGhost;
             dagger2ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
-            var sphere2 = dagger2ProjectilePickup.AddComponent<SphereCollider>();
-            sphere2.isTrigger = true;
-            sphere2.radius = 1.34f;
+            var teamC2 = dagger2ProjectilePickup.AddComponent<TeamComponent>();
+            teamC2.teamIndex = TeamIndex.Neutral;
+            var uhh2 = dagger2ProjectilePickup.transform.GetChild(0).gameObject;
+            var daggerBody2 = dagger2ProjectilePickup.AddComponent<CharacterBody>();
             var hurtboxGroup2 = dagger2ProjectilePickup.AddComponent<HurtBoxGroup>();
-            var hurtBox2 = dagger2ProjectilePickup.AddComponent<HurtBox>();
-            hurtBox2.healthComponent = null;
+            var healthComp2 = dagger2ProjectilePickup.AddComponent<HealthComponent>();
+            healthComp2.health = 1f;
+            healthComp2.body = daggerBody2;
+            healthComp2.dontShowHealthbar = false;
+            var hurtBox2 = uhh2.AddComponent<HurtBox>();
+            hurtBox2.healthComponent = healthComp2;
             hurtBox2.isBullseye = true;
             hurtBox2.damageModifier = HurtBox.DamageModifier.Normal;
             hurtBox2.hurtBoxGroup = hurtboxGroup2;
@@ -172,17 +183,24 @@ namespace Katarina
             hurtboxGroup2.hurtBoxes = new HurtBox[] { hurtBox2 };
             hurtboxGroup2.mainHurtBox = hurtBox2;
             hurtboxGroup2.bullseyeCount = 1;
+            daggerBody2.hurtBoxGroup = hurtboxGroup2;
+            daggerBody2.mainHurtBox = hurtBox2;
             ContentAddition.AddProjectile(dagger2ProjectilePickup);
 
             dagger3ProjectilePickup = PrefabAPI.InstantiateClone(dagger1ProjectilePickup, "KatarinaBlade3ProjectilePickup", true);
             dagger3ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger3ProjectileGhost;
             dagger3ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
-            var sphere3 = dagger3ProjectilePickup.AddComponent<SphereCollider>();
-            sphere3.isTrigger = true;
-            sphere3.radius = 1.34f;
+            var teamC3 = dagger3ProjectilePickup.AddComponent<TeamComponent>();
+            teamC3.teamIndex = TeamIndex.Neutral;
+            var uhh3 = dagger3ProjectilePickup.transform.GetChild(0).gameObject;
+            var daggerBody3 = dagger3ProjectilePickup.AddComponent<CharacterBody>();
             var hurtboxGroup3 = dagger3ProjectilePickup.AddComponent<HurtBoxGroup>();
-            var hurtBox3 = dagger3ProjectilePickup.AddComponent<HurtBox>();
-            hurtBox3.healthComponent = null;
+            var healthComp3 = dagger3ProjectilePickup.AddComponent<HealthComponent>();
+            healthComp3.health = 5f;
+            healthComp3.body = daggerBody3;
+            healthComp3.dontShowHealthbar = false;
+            var hurtBox3 = uhh3.AddComponent<HurtBox>();
+            hurtBox3.healthComponent = healthComp3;
             hurtBox3.isBullseye = true;
             hurtBox3.damageModifier = HurtBox.DamageModifier.Normal;
             hurtBox3.hurtBoxGroup = hurtboxGroup3;
@@ -190,17 +208,24 @@ namespace Katarina
             hurtboxGroup3.hurtBoxes = new HurtBox[] { hurtBox3 };
             hurtboxGroup3.mainHurtBox = hurtBox3;
             hurtboxGroup3.bullseyeCount = 1;
+            daggerBody3.hurtBoxGroup = hurtboxGroup3;
+            daggerBody3.mainHurtBox = hurtBox3;
             ContentAddition.AddProjectile(dagger3ProjectilePickup);
 
             dagger4ProjectilePickup = PrefabAPI.InstantiateClone(dagger1ProjectilePickup, "KatarinaBlade4ProjectilePickup", true);
             dagger4ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger4ProjectileGhost;
             dagger4ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
-            var sphere4 = dagger4ProjectilePickup.AddComponent<SphereCollider>();
-            sphere4.isTrigger = true;
-            sphere4.radius = 1.34f;
+            var teamC4 = dagger4ProjectilePickup.AddComponent<TeamComponent>();
+            teamC4.teamIndex = TeamIndex.Neutral;
+            var uhh4 = dagger4ProjectilePickup.transform.GetChild(0).gameObject;
+            var daggerBody4 = dagger4ProjectilePickup.AddComponent<CharacterBody>();
             var hurtboxGroup4 = dagger4ProjectilePickup.AddComponent<HurtBoxGroup>();
-            var hurtBox4 = dagger4ProjectilePickup.AddComponent<HurtBox>();
-            hurtBox4.healthComponent = null;
+            var healthComp4 = dagger4ProjectilePickup.AddComponent<HealthComponent>();
+            healthComp4.health = 1f;
+            healthComp4.body = daggerBody4;
+            healthComp4.dontShowHealthbar = false;
+            var hurtBox4 = uhh4.AddComponent<HurtBox>();
+            hurtBox4.healthComponent = healthComp4;
             hurtBox4.isBullseye = true;
             hurtBox4.damageModifier = HurtBox.DamageModifier.Normal;
             hurtBox4.hurtBoxGroup = hurtboxGroup4;
@@ -208,17 +233,24 @@ namespace Katarina
             hurtboxGroup4.hurtBoxes = new HurtBox[] { hurtBox4 };
             hurtboxGroup4.mainHurtBox = hurtBox4;
             hurtboxGroup4.bullseyeCount = 1;
+            daggerBody4.hurtBoxGroup = hurtboxGroup4;
+            daggerBody4.mainHurtBox = hurtBox4;
             ContentAddition.AddProjectile(dagger4ProjectilePickup);
 
             dagger5ProjectilePickup = PrefabAPI.InstantiateClone(dagger1ProjectilePickup, "KatarinaBlade5ProjectilePickup", true);
             dagger5ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger5ProjectileGhost;
             dagger5ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
-            var sphere5 = dagger5ProjectilePickup.AddComponent<SphereCollider>();
-            sphere5.isTrigger = true;
-            sphere5.radius = 1.34f;
+            var teamC5 = dagger5ProjectilePickup.AddComponent<TeamComponent>();
+            teamC5.teamIndex = TeamIndex.Neutral;
+            var uhh5 = dagger5ProjectilePickup.transform.GetChild(0).gameObject;
+            var daggerBody5 = dagger5ProjectilePickup.AddComponent<CharacterBody>();
             var hurtboxGroup5 = dagger5ProjectilePickup.AddComponent<HurtBoxGroup>();
-            var hurtBox5 = dagger5ProjectilePickup.AddComponent<HurtBox>();
-            hurtBox5.healthComponent = null;
+            var healthComp5 = dagger5ProjectilePickup.AddComponent<HealthComponent>();
+            healthComp5.health = 1f;
+            healthComp5.body = daggerBody5;
+            healthComp5.dontShowHealthbar = false;
+            var hurtBox5 = uhh5.AddComponent<HurtBox>();
+            hurtBox5.healthComponent = healthComp5;
             hurtBox5.isBullseye = true;
             hurtBox5.damageModifier = HurtBox.DamageModifier.Normal;
             hurtBox5.hurtBoxGroup = hurtboxGroup5;
@@ -226,24 +258,13 @@ namespace Katarina
             hurtboxGroup5.hurtBoxes = new HurtBox[] { hurtBox5 };
             hurtboxGroup5.mainHurtBox = hurtBox5;
             hurtboxGroup5.bullseyeCount = 1;
+            daggerBody5.hurtBoxGroup = hurtboxGroup5;
+            daggerBody5.mainHurtBox = hurtBox5;
             ContentAddition.AddProjectile(dagger5ProjectilePickup);
 
             dagger6ProjectilePickup = PrefabAPI.InstantiateClone(dagger1ProjectilePickup, "KatarinaBlade6ProjectilePickup", true);
             dagger6ProjectilePickup.GetComponent<ProjectileController>().ghostPrefab = dagger6ProjectileGhost;
             dagger6ProjectilePickup.GetComponent<ProjectileStickOnImpact>().stickSoundString = "Play_DaggerLand";
-            var sphere6 = dagger6ProjectilePickup.AddComponent<SphereCollider>();
-            sphere6.isTrigger = true;
-            sphere6.radius = 1.34f;
-            var hurtboxGroup6 = dagger6ProjectilePickup.AddComponent<HurtBoxGroup>();
-            var hurtBox6 = dagger6ProjectilePickup.AddComponent<HurtBox>();
-            hurtBox6.healthComponent = null;
-            hurtBox6.isBullseye = true;
-            hurtBox6.damageModifier = HurtBox.DamageModifier.Normal;
-            hurtBox6.hurtBoxGroup = hurtboxGroup6;
-            hurtBox6.indexInGroup = 0;
-            hurtboxGroup6.hurtBoxes = new HurtBox[] { hurtBox6 };
-            hurtboxGroup6.mainHurtBox = hurtBox6;
-            hurtboxGroup6.bullseyeCount = 1;
             ContentAddition.AddProjectile(dagger6ProjectilePickup);
             
             var mercfx = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab").WaitForCompletion();
@@ -308,32 +329,38 @@ namespace Katarina
             dagger1ProjectileThrow.GetComponent<ProjectileSingleTargetImpact>().hitSoundString = "Play_DaggerLand";
             dagger1ProjectileThrow.GetComponent<ProjectileSingleTargetImpact>().enemyHitSoundString = "Play_DaggerHitEnemy";
             var singlecontroller = dagger1ProjectileThrow.GetComponent<ProjectileController>();
+            singlecontroller.ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             singlecontroller.ghostPrefab = dagger1throw;
             singlecontroller.procCoefficient = 0.8f;
             ContentAddition.AddProjectile(dagger1ProjectileThrow);
 
             dagger2ProjectileThrow = PrefabAPI.InstantiateClone(dagger1ProjectileThrow, "KatarinaBlade2ProjectileThrow", true);
             Utils.SwapModdedDamageType(dagger2ProjectileThrow, blade2);
+            dagger2ProjectileThrow.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger2ProjectileThrow.GetComponent<ProjectileController>().ghostPrefab = dagger2throw;
             ContentAddition.AddProjectile(dagger2ProjectileThrow);
 
             dagger3ProjectileThrow = PrefabAPI.InstantiateClone(dagger1ProjectileThrow, "KatarinaBlade3ProjectileThrow", true);
             Utils.SwapModdedDamageType(dagger3ProjectileThrow, blade3);
+            dagger3ProjectileThrow.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger3ProjectileThrow.GetComponent<ProjectileController>().ghostPrefab = dagger3throw;
             ContentAddition.AddProjectile(dagger3ProjectileThrow);
 
             dagger4ProjectileThrow = PrefabAPI.InstantiateClone(dagger1ProjectileThrow, "KatarinaBlade4ProjectileThrow", true);
             Utils.SwapModdedDamageType(dagger4ProjectileThrow, blade4);
+            dagger4ProjectileThrow.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger4ProjectileThrow.GetComponent<ProjectileController>().ghostPrefab = dagger4throw;
             ContentAddition.AddProjectile(dagger4ProjectileThrow);
 
             dagger5ProjectileThrow = PrefabAPI.InstantiateClone(dagger1ProjectileThrow, "KatarinaBlade5ProjectileThrow", true);
             Utils.SwapModdedDamageType(dagger5ProjectileThrow, blade5);
+            dagger5ProjectileThrow.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger5ProjectileThrow.GetComponent<ProjectileController>().ghostPrefab = dagger5throw;
             ContentAddition.AddProjectile(dagger5ProjectileThrow);
 
             dagger6ProjectileThrow = PrefabAPI.InstantiateClone(dagger1ProjectileThrow, "KatarinaBlade6ProjectileThrow", true);
             Utils.SwapModdedDamageType(dagger6ProjectileThrow, blade6);
+            dagger6ProjectileThrow.GetComponent<ProjectileController>().ghostPrefabAddress = new AssetReferenceT<GameObject>(String.Empty);
             dagger6ProjectileThrow.GetComponent<ProjectileController>().ghostPrefab = dagger6throw;
             ContentAddition.AddProjectile(dagger6ProjectileThrow);
 

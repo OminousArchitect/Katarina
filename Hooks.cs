@@ -201,7 +201,8 @@ namespace Katarina
             // Charged dagger bleed proc, we do the ModdedDamageType bc vanilla doesn't have any other SuperBleed damagetypes other than OnCrit only.
             if (damageInfo.HasModdedDamageType(Prefabs.bladeBleed) && NetworkServer.active)
             {
-                DotController.InflictDot(self.gameObject, damageInfo.attacker, DotController.DotIndex.SuperBleed, 15f * damageInfo.procCoefficient, 1f);
+                DotController.InflictDot(self.gameObject, damageInfo.attacker, self.body.mainHurtBox, DotController.DotIndex.SuperBleed, 15f * damageInfo.procCoefficient, 1f);
+                //(self.gameObject, damageInfo.attacker, 15f * damageInfo.procCoefficient, 1f);
             }
             
             // This is for the M1 heal. We don't add ModdedDamageType to overlap attacks bc it is buggy as hell for clients. So instead we check for a vanilla damagetype and the attacker it comes from.

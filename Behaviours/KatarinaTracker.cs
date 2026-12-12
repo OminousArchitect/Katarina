@@ -40,7 +40,7 @@ namespace Katarina
             }
             private void Start()
             {
-                maxTrackingDistance = 370;
+                maxTrackingDistance = 100;
                 search.viewer = null;
                 search.filterByLoS = false;
                 base.Start();

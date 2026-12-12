@@ -238,8 +238,15 @@ namespace Katarina
                 var target = katTracker.GetTrackingTarget();
                 if (!target) return;
                 var inputbank = target.healthComponent.body.inputBank;
-                Ray enemylook = inputbank.GetAimRay();
-                blinkPosition = enemylook.origin + enemylook.direction * 2f;
+                if (inputbank)
+                {
+                    Ray enemylook = inputbank.GetAimRay();
+                    blinkPosition = enemylook.origin + enemylook.direction * 2f;
+                }
+                else
+                {
+                    blinkPosition = target.transform.position;
+                }
                 DontBeZero();
             }
         }
